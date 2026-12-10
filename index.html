@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORLD WAR | جنگ جهانی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#0b0b0b;
+ --panel:#151515;
+ --panel2:#1d1d1d;
+ --white:#f5f5f5;
+ --gray:#999;
+ --border:#303030;
+}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ line-height:1.9;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+ background:#080808;
+ border-bottom:1px solid #303030;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.nav{
+ max-width:1200px;
+ margin:auto;
+ padding:14px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.logo span{color:#999}
+
+nav{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+}
+
+nav button{
+ color:#ddd;
+ background:transparent;
+ border:1px solid transparent;
+ padding:8px 14px;
+ font-family:inherit;
+ cursor:pointer;
+ border-radius:7px;
+ transition:.2s;
+}
+
+nav button:hover,
+nav button.active{
+ background:#292929;
+ border-color:#555;
+ color:white;
+}
+
+.page{display:none;min-height:75vh}
+.page.active{display:block;animation:fade .3s}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:35px 20px;
+}
+
+.hero{
+ min-height:470px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:50px 20px;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.68)),
+ url('https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1600')
+ center/cover;
+ border-bottom:1px solid #333;
+}
+
+.hero-content{max-width:780px}
+
+.hero h1{
+ font-size:clamp(38px,6vw,66px);
+ font-weight:800;
+ line-height:1.5;
+}
+
+.hero h1 span{color:#aaa}
+
+.hero p{
+ color:#ccc;
+ margin:18px 0 25px;
+}
+
+.tag{
+ display:inline-block;
+ border:1px solid #777;
+ padding:5px 16px;
+ border-radius:30px;
+ color:#ddd;
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+.btn{
+ display:inline-block;
+ padding:10px 22px;
+ background:#eee;
+ color:#111;
+ border-radius:7px;
+ font-weight:700;
+ margin:5px;
+ transition:.2s;
+}
+
+.btn:hover{background:#aaa}
+
+.btn.outline{
+ background:transparent;
+ color:white;
+ border:1px solid #777;
+}
+
+.title{
+ text-align:center;
+ font-size:27px;
+ font-weight:800;
+ margin:25px 0;
+}
+
+.title span{color:#aaa}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px;
+}
+
+.box{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:22px;
+}
+
+.box h3{margin-bottom:8px}
+.box p{color:#aaa;font-size:14px}
+
+.admin-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px;
+}
+
+.admin{
+ padding:16px;
+ background:#151515;
+ border:1px solid #333;
+ border-radius:9px;
+}
+
+.admin b{display:block;margin-bottom:5px}
+.admin a{color:#bbb;direction:ltr;display:inline-block}
+
+.page-title{
+ font-size:30px;
+ text-align:center;
+ margin:10px 0;
+}
+
+.subtitle{
+ text-align:center;
+ color:#999;
+ font-size:14px;
+ margin-bottom:25px;
+}
+
+.rules{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.rule{
+ display:flex;
+ gap:13px;
+ padding:13px;
+ background:#151515;
+ border:1px solid #303030;
+ border-radius:8px;
+ align-items:flex-start;
+}
+
+.number{
+ background:#303030;
+ width:32px;
+ height:32px;
+ flex-shrink:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:7px;
+ font-weight:bold;
+}
+
+.rule p{font-size:14px;color:#ddd}
+
+.category-menu{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:9px;
+ margin:25px 0;
+}
+
+.category-menu button{
+ padding:13px 8px;
+ background:#171717;
+ border:1px solid #333;
+ color:#ddd;
+ border-radius:8px;
+ font-family:inherit;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.category-menu button:hover,
+.category-menu button.active{
+ background:#eee;
+ color:#111;
+ border-color:#eee;
+}
+
+.category-page{display:none}
+.category-page.active{display:block}
+
+.category-heading{
+ border-bottom:1px solid #333;
+ padding-bottom:13px;
+ margin:25px 0 18px;
+ font-size:22px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+}
+
+.product{
+ background:#151515;
+ border:1px solid #303030;
+ border-radius:11px;
+ overflow:hidden;
+ transition:.25s;
+}
+
+.product:hover{
+ transform:translateY(-4px);
+ border-color:#888;
+}
+
+.product-photo{
+ height:125px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(140deg,#292929,#111);
+ font-size:55px;
+ border-bottom:1px solid #333;
+}
+
+.product-body{padding:16px}
+
+.product h3{font-size:17px;margin-bottom:5px}
+
+.grade{
+ display:inline-block;
+ background:#292929;
+ color:#ccc;
+ padding:2px 9px;
+ border-radius:5px;
+ font-size:12px;
+ margin:5px 0;
+}
+
+.description{
+ color:#aaa;
+ font-size:13px;
+ min-height:45px;
+ margin:8px 0;
+}
+
+.price{
+ font-weight:800;
+ font-size:18px;
+ margin:10px 0;
+}
+
+.buy{
+ display:block;
+ background:#eee;
+ color:#111;
+ text-align:center;
+ border-radius:7px;
+ padding:9px;
+ font-size:13px;
+ font-weight:800;
+}
+
+.buy:hover{background:#aaa}
+
+.notice{
+ padding:15px;
+ background:#191919;
+ border:1px solid #444;
+ border-radius:9px;
+ margin:20px 0;
+ color:#ccc;
+ font-size:13px;
+}
+
+.payment{
+ background:#151515;
+ border:1px solid #444;
+ border-radius:12px;
+ padding:25px;
+ text-align:center;
+ margin-top:35px;
+}
+
+.card-number{
+ direction:ltr;
+ display:inline-block;
+ font-size:22px;
+ letter-spacing:2px;
+ padding:12px 18px;
+ background:#080808;
+ border:1px dashed #aaa;
+ border-radius:8px;
+ margin:15px 0;
+}
+
+.copy-btn{
+ display:block;
+ margin:auto;
+ padding:9px 22px;
+ background:#eee;
+ color:#111;
+ border:0;
+ border-radius:7px;
+ font-family:inherit;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+footer{
+ background:#060606;
+ border-top:1px solid #333;
+ padding:30px 15px;
+ text-align:center;
+ color:#888;
+}
+
+footer h2{color:#eee;margin-bottom:10px}
+footer a{color:#ddd;margin:5px 10px;display:inline-block}
+footer small{display:block;margin-top:20px}
+
+@media(max-width:600px){
+ .nav{justify-content:center}
+ nav{justify-content:center}
+ nav button{font-size:12px;padding:8px}
+ .hero{min-height:390px}
+ .container{padding:25px 13px}
+ .card-number{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">WORLD <span>WAR ⚔</span></div>
+
+  <nav>
+   <button class="active" onclick="showPage('home',this)">صفحه اصلی</button>
+   <button onclick="showPage('rules',this)">قوانین</button>
+   <button onclick="showPage('shop',this)">فروشگاه</button>
+  </nav>
+ </div>
+</header>
+
+<!-- صفحه اصلی -->
+
+<main id="home" class="page active">
+
+ <section class="hero">
+  <div class="hero-content">
+   <div class="tag">مسابقات رسمی WORLD WAR</div>
+   <h1>دنیای <span>جنگ جهانی</span></h1>
+   <p>
+    کشورت را انتخاب کن، اقتصاد خود را توسعه بده،
+    ارتش بساز و در رقابت با دیگر کشورها برای رسیدن
+    به قدرت و تبدیل شدن به ابرقدرت تلاش کن.
+   </p>
+   <a class="btn" href="https://rubika.ir/WorldWar_challenge" target="_blank">ورود به کانال</a>
+   <a class="btn outline" href="https://rubika.ir/World_waarr_Bot" target="_blank">ربات مسابقه</a>
+  </div>
+ </section>
+
+ <div class="container">
+
+  <h2 class="title">درباره <span>بازی</span></h2>
+
+  <div class="box">
+   <h3>جنگ جهانی چیست؟</h3>
+   <p>
+    جنگ جهانی یک مسابقه استراتژیک و مدیریتی است.
+    بازیکنان در نقش کشورهای مختلف وارد بازی می‌شوند
+    و با مدیریت اقتصاد، منابع، معادن و تجهیزات خود
+    برای قدرتمند شدن کشورشان تلاش می‌کنند.
+   </p>
+  </div>
+
+  <h2 class="title">هدف <span>مسابقه</span></h2>
+
+  <div class="grid">
+   <div class="box">
+    <h3>🌍 انتخاب کشور</h3>
+    <p>یک کشور یا گروهک انتخاب کن و مدیریت آن را به عهده بگیر.</p>
+   </div>
+   <div class="box">
+    <h3>💰 اقتصاد</h3>
+    <p>با خرید معادن و مدیریت منابع، اقتصاد خود را تقویت کن.</p>
+   </div>
+   <div class="box">
+    <h3>🛡️ تجهیزات</h3>
+    <p>تجهیزات دفاعی و هجومی تهیه کن و قدرت کشورت را افزایش بده.</p>
+   </div>
+   <div class="box">
+    <h3>🏆 ابرقدرت شدن</h3>
+    <p>در مسابقات شرکت کن و برای کسب مقام ابرقدرت تلاش کن.</p>
+   </div>
+  </div>
+
+  <h2 class="title">مدیریت و <span>ارتباطات</span></h2>
+
+  <div class="admin-grid">
+
+   <div class="admin">
+    <b>کانال رسمی مسابقات</b>
+    <a href="https://rubika.ir/WorldWar_challenge">@WorldWar_challenge</a>
+   </div>
+
+   <div class="admin">
+    <b>ربات رسمی</b>
+    <a href="https://rubika.ir/World_waarr_Bot">@World_waarr_Bot</a>
+   </div>
+
+   <div class="admin">
+    <b>ادمین بیانیه</b>
+    <a href="https://rubika.ir/Admin_World_Waar">@Admin_World_Waar</a>
+   </div>
+
+   <div class="admin">
+    <b>ادمین تجهیزات و کشورگیری</b>
+    <a href="https://rubika.ir/AD_Worldwar1">@AD_Worldwar1</a>
+   </div>
+
+   <div class="admin">
+    <b>مدیریت اصلی</b>
+    <a href="https://rubika.ir/AmirAli__q0_0p">@AmirAli__q0_0p</a>
+   </div>
+
+  </div>
+
+  <div class="notice">
+   توجه: تمامی خریدها، جنگ‌ها و تغییرات کشورها باید طبق قوانین رسمی و با تأیید ادمین انجام شوند.
+  </div>
+
+ </div>
+</main>
+
+<!-- صفحه قوانین -->
+
+<main id="rules" class="page">
+ <div class="container">
+
+  <h1 class="page-title">قوانین رسمی مسابقه</h1>
+  <p class="subtitle">قوانین جنگ جهانی ⚔</p>
+
+  <div class="rules" id="rulesList"></div>
+
+  <h2 class="category-heading">فرم ثبت جنگ</h2>
+
+  <div class="box">
+   <p>⚔ کشور مهاجم: ✔️</p>
+   <p>🛡 کشور مدافع: ❌</p>
+   <p>💰 تجهیزات استفاده شده: ثبت شود.</p>
+   <p>📊 درصد تخریب: ثبت شود.</p>
+   <br>
+   <p>اگر کشور مهاجم کشور مدافع را نابود کند، تجهیزات کشور مدافع به مهاجم می‌رسد.</p>
+   <br>
+   <p>فقط در زمان اعلام‌شده باید بیانیه و جنگ ارسال شود.</p>
+   <p>هر بازیکنی که زودتر جنگ خود را ارسال کرده باشد، جنگ او در اولویت انتشار قرار می‌گیرد.</p>
+   <p>هر چند وقت یک‌بار ابرقدرت‌ها اعلام خواهند شد.</p>
+  </div>
+
+ </div>
+</main>
+
+<!-- فروشگاه -->
+
+<main id="shop" class="page">
+ <div class="container">
+
+  <h1 class="page-title">فروشگاه تجهیزات</h1>
+  <p class="subtitle">فروشگاه رسمی مسابقات World War</p>
+
+  <div class="notice">
+   برای خرید هر یک از تجهیزات، روی دکمه خرید بزنید و به آیدی ادمین مراجعه کنید.
+  </div>
+
+  <div class="category-menu" id="categoryMenu"></div>
+
+  <div id="categoryPages"></div>
+
+  <div class="payment">
+   <h2>اطلاعات پرداخت</h2>
+   <p>شماره کارت اعلام‌شده برای پرداخت:</p>
+
+   <div class="card-number" id="cardNumber">
+    6219 8619 5690 0806
+   </div>
+
+   <button class="copy-btn" onclick="copyCard()">کپی شماره کارت</button>
+   <p id="copyMessage" style="color:#ccc;margin-top:10px"></p>
+
+   <div style="text-align:right;margin-top:25px">
+    <h3>نکات مهم پرداخت</h3>
+    <p>۱. مشخصات شماره کارت را با ادمین و مدیریت چک کنید.</p>
+    <p>۲. بدون هماهنگی پولی واریز نکنید.</p>
+    <p>۳. ارسال رسید جعلی ممنوع است.</p>
+    <p>۴. پس از پرداخت، عکس رسید را ارسال کنید.</p>
+    <p>۵. قبل از واریز، مبلغ و شرایط خرید را با مدیریت بررسی کنید.</p>
+   </div>
+  </div>
+
+ </div>
+</main>
+
+<footer>
+ <h2>WORLD WAR ⚔</h2>
+ <p>کانال رسمی مسابقات</p>
+ <a href="https://rubika.ir/WorldWar_challenge">@WorldWar_challenge</a>
+ <p>ربات رسمی</p>
+ <a href="https://rubika.ir/World_waarr_Bot">@World_waarr_Bot</a>
+ <small>© تمامی حقوق مسابقه جنگ جهانی محفوظ است.</small>
+</footer>
+
+<script>
+
+// جابه جایی صفحات اصلی
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// قوانین
+
+const rules=[
+"هر بازیکن می‌تواند یک کشور یا گروهک را انتخاب کند.",
+"هر کشور فقط یک بازیکن یا تیم دارد.",
+"انتخاب کشور باید توسط ادمین تأیید شود.",
+"بازیکن بدون اجازه ادمین حق تغییر کشور خود را ندارد.",
+"هر کشور دارای اقتصاد، منابع و قدرت نظامی مشخص است.",
+"خرید تجهیزات و ارتقای کشور فقط با منابع موجود امکان‌پذیر است.",
+"ادمین وضعیت اقتصادی و نظامی کشورها را ثبت و به‌روزرسانی می‌کند.",
+"استفاده از منابعی که بازیکن ندارد ممنوع است.",
+"خرید تجهیزات فقط از فهرست رسمی بازی امکان‌پذیر است.",
+"خرید زمانی معتبر است که ادمین آن را تأیید کند.",
+"بازیکنان نمی‌توانند قیمت یا قدرت تجهیزات را خودسرانه تغییر دهند.",
+"هیچ بازیکنی نمی‌تواند نتیجه یک جنگ را خودش تعیین کند.",
+"نتیجه جنگ‌ها بر اساس قدرت، تجهیزات، منابع و قوانین سیستم بازی توسط ادمین تعیین می‌شود.",
+"بازیکنان حق ندارند نتیجه را جعل یا به نفع خود تغییر دهند.",
+"در صورت وجود اختلاف، تصمیم نهایی با ادمین است.",
+"داشتن چند کشور بدون اجازه ممنوع است.",
+"جعل پیام یا بیانیه ممنوع است.",
+"دستکاری موجودی منابع ممنوع است.",
+"استفاده از اطلاعات خصوصی سایر بازیکنان ممنوع است.",
+"ساختن قدرت یا تجهیزات خارج از سیستم بازی ممنوع است.",
+"هماهنگی خارج از قوانین برای دور زدن محدودیت‌ها ممنوع است.",
+"اسپم ممنوع است.",
+"توهین و درگیری شخصی ممنوع است.",
+"بحث داخل بازی باید از بحث واقعی خارج از بازی جدا باشد.",
+"تصمیمات ادمین درباره روند مسابقه باید رعایت شود.",
+"اعتراض‌ها فقط از طریق پیام مشخص به ادمین انجام شود، نه با ایجاد شلوغی در کانال.",
+"در صورت فعال نبودن، بازیکن حذف خواهد شد.",
+"فعال بودن یعنی شرکت در بیانیه‌ها، خرید تجهیزات و شرکت در جنگ.",
+"داشتن حداقل دو معدن اجباری است."
+];
+
+const rulesList=document.getElementById('rulesList');
+
+rules.forEach((text,i)=>{
+ const row=document.createElement('div');
+ row.className='rule';
+
+ const number=document.createElement('span');
+ number.className='number';
+ number.textContent=i+1;
+
+ const p=document.createElement('p');
+ p.textContent=text;
+
+ row.append(number,p);
+ rulesList.appendChild(row);
+});
+
+// محصولات فروشگاه
+
+const categories=[
+{
+ id:"missiles",
+ name:"موشک‌ها",
+ icon:"🚀",
+ items:[
+ ["موشک بالستیک","درجه ۳","قدرت تخریب ۵٪","20k","🚀"],
+ ["موشک کروز","درجه ۲","قدرت تخریب ۱۰٪","40k","💥"],
+ ["موشک سنگرشکن","درجه ۲","قدرت تخریب ۱۵٪","55k","🚀"],
+ ["موشک هایپرسونیک","درجه ۱","قدرت تخریب ۲۰٪","۳,۰۰۰ تومان","🔥"],
+ ["موشک خوشه‌ای","درجه ارشد","قدرت تخریب ۲۵٪","۵,۰۰۰ تومان","💣"]
+ ],
+ note:"موشک‌ها یک‌بار مصرف هستند."
+},
+{
+ id:"fighters",
+ name:"جنگنده‌ها",
+ icon:"✈️",
+ items:[
+ ["F15","درجه ۳","قدرت تخریب ۵٪","25k","✈️"],
+ ["F22","درجه ۲","قدرت تخریب ۱۰٪","35k","🛩️"],
+ ["J-10","درجه ۲","قدرت تخریب ۱۲٪","40k","✈️"],
+ ["Sukho-57","درجه ۱","قدرت تخریب ۱۵٪","۵,۰۰۰ تومان","🛩️"],
+ ["F35","درجه ارشد","قدرت تخریب ۲۵٪","۱۰,۰۰۰ تومان","✈️"]
+ ],
+ note:"جنگنده چندبار مصرف است، مگر اینکه پدافند آن را بزند."
+},
+{
+ id:"drones",
+ name:"پهپادها",
+ icon:"🛸",
+ items:[
+ ["پهپاد RQ-170","درجه ۳","قدرت تخریب ۲٪","5k","🛸"],
+ ["پهپاد MQ-9","درجه ۳","قدرت تخریب ۵٪","10k","🛸"],
+ ["پهپاد هرمس","درجه ۲","قدرت تخریب ۷٪","15k","🛸"],
+ ["پهپاد شاهد","درجه ۱","قدرت تخریب ۱۰٪","20k","🛸"],
+ ["پهپاد جاسوسی","درجه ۱","قدرت جاسوسی","۳,۰۰۰ تومان","🔭"],
+ ["پهپاد آنکا","درجه ارشد","قدرت تخریب ۲۰٪","۵,۰۰۰ تومان","🛸"]
+ ],
+ note:"پهپادها یک‌بار مصرف هستند."
+},
+{
+ id:"defense",
+ name:"پدافندها",
+ icon:"🛡️",
+ items:[
+ ["گنبد آهنین","درجه ۳","رهگیری تجهیزات هجومی درجه ۳","150k","🛡️"],
+ ["پدافند S-500","درجه ۲","رهگیری درجه ۲ و ۳","250k","🛡️"],
+ ["پدافند باراک","درجه ۱","رهگیری درجه ۱، ۲ و ۳","۱۰,۰۰۰ تومان","🛡️"],
+ ["پدافند پاتریوت","درجه ارشد","رهگیری تمام درجه‌ها","۱۵,۰۰۰ تومان","🛡️"]
+ ],
+ note:"تمامی درجه‌ها از هر دو هدف یک هدف را رهگیری می‌کنند. بمب اتم و B2 توسط این پدافندها رهگیری نمی‌شوند."
+},
+{
+ id:"hackers",
+ name:"هکرها",
+ icon:"💻",
+ items:[
+ ["هکر مبتدی","درجه ۳","نابودی پدافند درجه ۳","200k","💻"],
+ ["هکر نیمه‌حرفه‌ای","درجه ۲","نابودی پدافند درجه ۲ و ۳","300k","💻"],
+ ["هکر حرفه‌ای","درجه ۱","نابودی پدافند درجه ۱، ۲ و ۳","۱۰,۰۰۰ تومان","🖥️"],
+ ["هکر فوق‌حرفه‌ای","درجه ارشد","نابودی تمامی پدافندها","۱۵,۰۰۰ تومان","🖥️"]
+ ],
+ note:"پدافند لیزری غیرقابل هک است."
+},
+{
+ id:"mines",
+ name:"معادن",
+ icon:"⛏️",
+ items:[
+ ["معدن برنز","اقتصادی","سود روزانه 50k","100k","🥉"],
+ ["معدن نقره","اقتصادی","سود روزانه 100k","200k","🥈"],
+ ["معدن طلا","اقتصادی","سود روزانه 200k","400k","🥇"],
+ ["معدن الماس","اقتصادی","سود روزانه 1,000,000M","۵۰,۰۰۰ تومان","💎"],
+ ["معدن اورانیوم","ویژه","سود روزانه 25,000 تومان پول واقعی","۱۵۰,۰۰۰ تومان","☢️"]
+ ],
+ note:"داشتن حداقل دو معدن اجباری است. درآمد معدن اورانیوم طبق قوانین بازی قابل استفاده برای تجهیزات پولی است."
+},
+{
+ id:"special",
+ name:"تجهیزات ویژه",
+ icon:"⚔️",
+ items:[
+ ["تروریست","ویژه","کشتن تمام هکرها با تمامی درجه‌ها","۱۰,۰۰۰ تومان","💀"],
+ ["بادیگارد","ویژه","محافظت از هکر در برابر تروریست؛ هر محافظ حریف یک تروریست است.","۱۰,۰۰۰ تومان","🕵️"],
+ ["تانک","ویژه","نابودی یک پدافند لیزری","۲۰,۰۰۰ تومان","🚜"],
+ ["مین ضد تانک","ویژه","نابودی تانک؛ هر مین حریف یک تانک است.","۲۰,۰۰۰ تومان","💣"],
+ ["پدافند لیزری","ویژه","رهگیری بمب اتم و B2؛ از هر دو هدف یک عدد را رهگیری می‌کند.","۵۰,۰۰۰ تومان","🔴"],
+ ["بمب اتم","ویژه","قدرت تخریب ۱۵۰٪؛ هر عدد می‌تواند یک کشور را فتح کند. یک‌بار مصرف.","۶۰,۰۰۰ تومان","☢️"],
+ ["بمب‌افکن B2","ویژه","قدرت تخریب ۷۵٪؛ دو عدد یک کشور را فتح می‌کند. چندبار مصرف.","۵۰,۰۰۰ تومان","✈️"],
+ ["جان بازی","ویژه","۱۰٪ اضافه شدن به جان کشور؛ قبل و بعد از حذف طبق قوانین بازی.","۱۰,۰۰۰ تومان","❤️"],
+ ["بازگشت به بازی","ویژه","بازگشت به بازی با تجهیزات و جان کامل","۶۰,۰۰۰ تومان","🔄"]
+ ],
+ note:"تمامی تجهیزات ویژه باید توسط مدیریت تأیید شوند."
+},
+{
+ id:"money",
+ name:"پول بازی",
+ icon:"💰",
+ items:[
+ ["۳ میلیون پول بازی","اعتبار بازی","هر 3M","۲۵,۰۰۰ تومان","💰"],
+ ["۱ میلیون پول بازی","اعتبار بازی","هر 1M","۱۰,۰۰۰ تومان","💵"],
+ ["۵۰۰ هزار پول بازی","اعتبار بازی","هر 500k","۵,۰۰۰ تومان","🪙"]
+ ],
+ note:"خرید اعتبار فقط پس از هماهنگی با ادمین انجام شود."
+}
+];
+
+// ساخت صفحات جداگانه فروشگاه
+
+const menu=document.getElementById('categoryMenu');
+const pages=document.getElementById('categoryPages');
+
+categories.forEach((cat,index)=>{
+
+ const button=document.createElement('button');
+ button.textContent=cat.icon+' '+cat.name;
+ if(index===0)button.classList.add('active');
+
+ button.onclick=()=>{
+  document.querySelectorAll('.category-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.category-menu button').forEach(b=>b.classList.remove('active'));
+
+  document.getElementById(cat.id).classList.add('active');
+  button.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+
+ menu.appendChild(button);
+
+ const page=document.createElement('section');
+ page.className='category-page'+(index===0?' active':'');
+ page.id=cat.id;
+
+ const heading=document.createElement('h2');
+ heading.className='category-heading';
+ heading.textContent=cat.icon+' '+cat.name;
+
+ const grid=document.createElement('div');
+ grid.className='products';
+
+ cat.items.forEach(item=>{
+
+  const card=document.createElement('article');
+  card.className='product';
+
+  const photo=document.createElement('div');
+  photo.className='product-photo';
+  photo.textContent=item[4];
+
+  const body=document.createElement('div');
+  body.className='product-body';
+
+  const name=document.createElement('h3');
+  name.textContent=item[0];
+
+  const grade=document.createElement('span');
+  grade.className='grade';
+  grade.textContent=item[1];
+
+  const description=document.createElement('p');
+  description.className='description';
+  description.textContent=item[2];
+
+  const price=document.createElement('div');
+  price.className='price';
+  price.textContent='قیمت: '+item[3];
+
+  const buy=document.createElement('a');
+  buy.className='buy';
+  buy.href='https://rubika.ir/AD_Worldwar1';
+  buy.target='_blank';
+  buy.rel='noopener';
+  buy.textContent='برای خرید به آیدی ادمین در بیوگرافی مراجعه کنید';
+
+  body.append(name,grade,description,price,buy);
+  card.append(photo,body);
+  grid.appendChild(card);
+ });
+
+ const note=document.createElement('div');
+ note.className='notice';
+ note.textContent='📌 '+cat.note;
+
+ page.append(heading,grid,note);
+ pages.appendChild(page);
+});
+
+// کپی شماره کارت
+
+function copyCard(){
+ const value=document.getElementById('cardNumber').textContent.trim().replace(/\s/g,'');
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>{
+   document.getElementById('copyMessage').textContent='شماره کارت کپی شد.';
+  }).catch(()=>fallbackCopy(value));
+ }else{
+  fallbackCopy(value);
+ }
+}
+
+function fallbackCopy(value){
+ const input=document.createElement('textarea');
+ input.value=value;
+ document.body.appendChild(input);
+ input.select();
+
+ try{
+  document.execCommand('copy');
+  document.getElementById('copyMessage').textContent='شماره کارت کپی شد.';
+ }catch(e){
+  document.getElementById('copyMessage').textContent='لطفاً شماره کارت را دستی کپی کنید.';
+ }
+
+ input.remove();
+}
+
+</script>
+
+</body>
+</html>
